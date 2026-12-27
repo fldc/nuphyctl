@@ -44,8 +44,9 @@ cargo run -- settings set --accessory button
 cargo run -- settings set --level1-minutes 10 --dry-run
 ```
 
-Both timers accept **5–127 minutes**, matching NuPhy IO. Level 1 turns off lighting;
-Level 2 disables lighting and communication and requires Level 1 sleep first.
+Level 1 accepts **1–127 minutes** and Level 2 accepts **5–127 minutes**, matching
+NuPhy IO on mechanical keyboards. Level 1 turns off lighting; Level 2 disables
+lighting and communication and requires Level 1 sleep first.
 Disabling auto-sleep preserves both timers. Changing a timer preserves the sleep
 toggle, the other timer, and the reserved configuration byte.
 

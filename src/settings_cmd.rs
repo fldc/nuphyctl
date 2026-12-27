@@ -167,7 +167,9 @@ mod tests {
             vec![],
             vec!["--json"],
             vec!["--dry-run"],
-            vec!["--level1-minutes", "4"],
+            vec!["--level1-minutes", "0"],
+            vec!["--level1-minutes", "128"],
+            vec!["--level2-minutes", "4"],
             vec!["--level2-minutes", "128"],
             vec!["--auto-sleep", "maybe"],
             vec!["--accessory", "slider"],
@@ -176,8 +178,11 @@ mod tests {
             argv.extend(flags);
             assert!(Cli::try_parse_from(argv).is_err());
         }
+        for minutes in ["1", "2", "127"] {
+            set_args(&["--level1-minutes", minutes]);
+        }
         for minutes in ["5", "127"] {
-            set_args(&["--level1-minutes", minutes, "--level2-minutes", minutes]);
+            set_args(&["--level2-minutes", minutes]);
         }
         assert_eq!(
             set_args(&["--accessory", "knob"])

@@ -160,12 +160,15 @@ HE models use a different configuration block.
 The web app writes one byte for the sleep toggle. For timer changes it reads four
 bytes, updates byte 1 or 2, and writes all four back. The CLI reads and preserves the
 four-byte block when updating any sleep setting. No extra apply command is used.
-The settings UI limits both timers to 5–127 minutes. The accessory offset applies
+The settings UI limits Level 1 sleep to 1–127 minutes on mechanical keyboards
+(5–127 on HE) and Level 2 sleep to 5–127 minutes. The accessory offset applies
 to boards exposing the swappable control, including the Air75 V3.
 
-Live read on the connected Air75 V3 returned sleep bytes `01 06 18 00` and accessory
-`00`: auto-sleep on, Level 1 6 minutes, Level 2 24 minutes, knob. Changed-value writes
-still need hardware validation; read-back verification is implemented for writes.
+Live reads on the connected Air75 V3 returned sleep bytes `01 06 18 00` on firmware
+1.0.17.6 (auto-sleep on, Level 1 6 minutes, Level 2 24 minutes) and `01 02 1c 00`
+on firmware 2.0.2.8 (auto-sleep on, Level 1 2 minutes, Level 2 28 minutes), with
+accessory `00` (knob) on both. Changed-value writes still need hardware validation;
+read-back verification is implemented for writes.
 
 The Keyboard Layout selector calls the web app's local preference setter and reloads
 the page. It sends no HID command and is not a firmware setting.

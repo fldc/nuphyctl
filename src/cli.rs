@@ -93,10 +93,10 @@ pub struct SettingsSetArgs {
     /// Enable or disable automatic keyboard sleep (on/off)
     #[arg(long, value_parser = parse_on_off)]
     pub auto_sleep: Option<bool>,
-    /// Idle time for Level 1 sleep (lights off), in minutes
-    #[arg(long, value_parser = clap::value_parser!(u8).range(5..=127))]
+    /// Idle time for Level 1 sleep (lights off), in minutes (1-127)
+    #[arg(long, value_parser = clap::value_parser!(u8).range(1..=127))]
     pub level1_minutes: Option<u8>,
-    /// Level 2 sleep timer (lights and communication off), in minutes
+    /// Level 2 sleep timer (lights and communication off), in minutes (5-127)
     #[arg(long, value_parser = clap::value_parser!(u8).range(5..=127))]
     pub level2_minutes: Option<u8>,
     /// Installed accessory on boards with a swappable knob/button
